@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Northern Renaissance Art Quiz</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://commons.wikimedia.org">
+</head>
+<body>
+
+  <!-- Start Screen -->
+  <div id="screen-start" class="screen active">
+    <header class="hero">
+      <h1>Northern Renaissance</h1>
+      <p class="subtitle">Art Quiz</p>
+      <p class="description">Identify the master behind the artwork.</p>
+    </header>
+    <div class="start-options">
+      <div class="filter-group">
+        <label for="filter-school">School</label>
+        <select id="filter-school">
+          <option value="all">All Schools</option>
+          <option value="flemish">Flemish</option>
+          <option value="german">German</option>
+          <option value="dutch">Dutch</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-era">Era</label>
+        <select id="filter-era">
+          <option value="all">All Eras</option>
+          <option value="early">Early (~1400–1500)</option>
+          <option value="high">High (~1490–1560)</option>
+          <option value="late">Late / Mannerism (~1550–1600)</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-medium">Medium</label>
+        <select id="filter-medium">
+          <option value="all">All Media</option>
+          <option value="painting">Paintings</option>
+          <option value="print">Prints &amp; Engravings</option>
+          <option value="drawing">Drawings</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filter-count">Questions</label>
+        <select id="filter-count">
+          <option value="10">10</option>
+          <option value="20" selected>20</option>
+          <option value="40">40</option>
+        </select>
+      </div>
+      <button id="btn-start" class="btn-primary">Start Quiz</button>
+    </div>
+    <p class="pool-info" id="pool-info"></p>
+  </div>
+
+  <!-- Quiz Screen -->
+  <div id="screen-quiz" class="screen">
+    <div class="quiz-header">
+      <span id="quiz-progress">1 / 20</span>
+      <span id="quiz-score">0 correct</span>
+    </div>
+    <figure class="artwork-frame">
+      <div class="artwork-loader" id="artwork-loader">Loading...</div>
+      <img id="artwork-image" alt="Artwork" draggable="false">
+    </figure>
+    <div id="choices" class="choices"></div>
+    <div id="feedback" class="feedback hidden">
+      <p id="feedback-text"></p>
+      <p id="feedback-detail"></p>
+      <button id="btn-next" class="btn-primary">Next</button>
+    </div>
+  </div>
+
+  <!-- Result Screen -->
+  <div id="screen-result" class="screen">
+    <h2 id="result-title"></h2>
+    <p id="result-score"></p>
+    <div id="result-breakdown"></div>
+    <button id="btn-restart" class="btn-primary">Play Again</button>
+  </div>
+
+  <footer class="attribution">
+    Images via <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>.
+    Data from <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>.
+  </footer>
+
+  <script src="quiz.js"></script>
+</body>
+</html>

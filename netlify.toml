@@ -1,0 +1,11 @@
+[build]
+  command = "node fetch-data.js"
+  publish = "public"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[headers]]
+  for = "/data/artworks.json"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"

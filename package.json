@@ -1,0 +1,9 @@
+{
+  "name": "renaissance-quiz",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node fetch-data.js",
+    "serve": "npx serve public"
+  }
+}
